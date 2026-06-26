@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RefundPro - Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <header class="admin-bar">
+    <h1>RefundPro Admin</h1>
+    <nav>
+      <a href="index.html">User Dashboard</a>
+      <span>Admin: <span id="adminEmail"></span></span>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Analytics Dashboard</h2>
+      <div class="stats">
+        <div class="stat">Total: <span id="totalCount">0</span></div>
+        <div class="stat">Pending: <span id="pendingCount">0</span></div>
+        <div class="stat">Approved: <span id="approvedCount">0</span></div>
+        <div class="stat">Rejected: <span id="rejectedCount">0</span></div>
+      </div>
+      <canvas id="refundChart" style="max-height:300px;"></canvas>
+    </div>
+    <div class="card">
+      <h2>All Refund Requests</h2>
+      <button class="action-btn" onclick="exportCSV()" style="background:#27ae60; color:white; margin-bottom:1rem;">Export CSV</button>
+      <div id="allRequests"></div>
+    </div>
+    <div class="card">
+      <h2>Manage Reviews</h2>
+      <div id="adminReviews"></div>
+    </div>
+    <div class="card">
+      <h2>All Users</h2>
+      <div id="allUsers"></div>
+    </div>
+  </main>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

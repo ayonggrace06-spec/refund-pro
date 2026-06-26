@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RefundPro - Login</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400" class="banner" alt="Refunds">
+      <h1>RefundPro</h1>
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('login')">Login</button>
+        <button class="tab" onclick="showTab('signup')">Sign Up</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label>Email<input type="email" id="loginEmail" required></label>
+        <label>Password<input type="password" id="loginPassword" required></label>
+        <p style="text-align:right; margin-top:-.5rem;"><a href="#" onclick="forgotPassword()">Forgot Password?</a></p>
+        <button type="submit">Login</button>
+        <p class="hint">Admin: admin@refundpro.com / admin123</p>
+      </form>
+      <form id="signupForm" class="auth-form hidden">
+        <label>Full Name<input type="text" id="signupName" required></label>
+        <label>Email<input type="email" id="signupEmail" required></label>
+        <label>Password<input type="password" id="signupPassword" required minlength="6"></label>
+        <button type="submit">Create Account</button>
+      </form>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RefundPro - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <header class="admin-bar">
+    <h1>RefundPro</h1>
+    <nav>
+      <span id="userEmail"></span>
+      <a href="admin.html" id="adminLink" class="hidden">Admin Panel</a>
+      <button onclick="logout()">Logout</button>
+    </nav>
+  </header>
+  <main>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1000" class="banner" alt="Customer Support">
+      <h2>Submit Refund Request</h2>
+      <form id="refundForm">
+        <label>Order ID<input type="text" id="orderId" required></label>
+        <label>Amount ($)<input type="number" id="amount" step="0.01" required></label>
+        <label>Reason<textarea id="reason" rows="3" required></textarea></label>
+        <label>Upload Receipt<input type="file" id="receiptImage" accept="image/*" required></label>
+        <button type="submit">Submit Request</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Your Refund History + Status Tracking</h2>
+      <div id="userRequests"></div>
+    </div>
+    <div class="card">
+      <h2>Leave a Review</h2>
+      <form id="reviewForm">
+        <label>Your Name<input type="text" id="reviewName" required></label>
+        <label>Rating
+          <select id="reviewRating" required>
+            <option value="">Select stars</option>
+            <option value="5">⭐⭐⭐⭐⭐ 5 - Excellent</option>
+            <option value="4">⭐⭐⭐⭐ 4 - Good</option>
+            <option value="3">⭐⭐⭐ 3 - Okay</option>
+            <option value="2">⭐⭐ 2 - Poor</option>
+            <option value="1">⭐ 1 - Terrible</option>
+          </select>
+        </label>
+        <label>Your Review<textarea id="reviewText" rows="3" required></textarea></label>
+        <button type="submit">Post Review</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Customer Reviews</h2>
+      <div id="reviewsList"></div>
+    </div>
+  </main>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
